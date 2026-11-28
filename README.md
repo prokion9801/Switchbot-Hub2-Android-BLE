@@ -35,10 +35,27 @@ app/src/main/
     ├── MainActivity.kt      # 権限リクエスト・サービス起動/停止 UI / Permission handling & Service control UI
     └── BleScanService.kt    # BLE 常駐スキャン・パケット解析・GAS 送信 / Background BLE scan, parsing & GAS POST
 
+セットアップ方法 / Setup
+Android Studio でプロジェクトを作成 / Create Project:
 
+Empty Views Activity（Kotlin / minSdk 28 以上）で新規プロジェクトを作成し、本リポジトリの AndroidManifest.xml、MainActivity.kt、BleScanService.kt を配置します。
+
+Create a new Empty Views Activity project (Kotlin, minSdk 28+) in Android Studio and place AndroidManifest.xml, MainActivity.kt, and BleScanService.kt into app/src/main/.
+
+設定値の書き換え / Configure Constants:
+
+BleScanService.kt 内の以下の定数を、ご自身の環境に合わせて書き換えます。
+
+Update the following constants in BleScanService.kt to match your environment:
 private const val TARGET_MAC = "XX:XX:XX:XX:XX:XX"
 private const val GAS_WEBHOOK_URL = "[https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec](https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec)"
 private const val AUTH_TOKEN = "YOUR_AUTH_TOKEN"
+
+実機での運用設定（Android 9 等の場合）/ Device Settings (Android 9+):
+
+位置情報サービス / Location Services: Android 9 では BLE スキャンに端末の位置情報サービス ON と位置情報権限の許可が必要です。
+
+省電力設定 / Battery Optimization: 端末の「電池 / アプリ起動」設定から本アプリの自動管理を OFF にし、バックグラウンド実行を許可してください。
 
 送信 JSON ペイロード例 / Webhook JSON Payload Example
 {

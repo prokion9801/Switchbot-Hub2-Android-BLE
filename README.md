@@ -34,3 +34,21 @@ app/src/main/
 └── java/com/example/switchbotbletest/
     ├── MainActivity.kt      # 権限リクエスト・サービス起動/停止 UI / Permission handling & Service control UI
     └── BleScanService.kt    # BLE 常駐スキャン・パケット解析・GAS 送信 / Background BLE scan, parsing & GAS POST
+
+
+private const val TARGET_MAC = "XX:XX:XX:XX:XX:XX"
+private const val GAS_WEBHOOK_URL = "[https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec](https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec)"
+private const val AUTH_TOKEN = "YOUR_AUTH_TOKEN"
+
+送信 JSON ペイロード例 / Webhook JSON Payload Example
+{
+  "source": "android_ble",
+  "token": "YOUR_AUTH_TOKEN",
+  "context": {
+    "deviceMac": "XX:XX:XX:XX:XX:XX",
+    "temperature": 21.5,
+    "humidity": 54,
+    "absHumidity": 10.17,
+    "timeOfSample": 1732752000000
+  }
+}

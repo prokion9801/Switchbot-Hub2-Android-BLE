@@ -47,10 +47,11 @@ Create a new Empty Views Activity project (Kotlin, minSdk 28+) in Android Studio
 BleScanService.kt 内の以下の定数を、ご自身の環境に合わせて書き換えます。
 
 Update the following constants in BleScanService.kt to match your environment:
+
+Kotlin
 private const val TARGET_MAC = "XX:XX:XX:XX:XX:XX"
 private const val GAS_WEBHOOK_URL = "[https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec](https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec)"
 private const val AUTH_TOKEN = "YOUR_AUTH_TOKEN"
-
 実機での運用設定（Android 9 等の場合）/ Device Settings (Android 9+):
 
 位置情報サービス / Location Services: Android 9 では BLE スキャンに端末の位置情報サービス ON と位置情報権限の許可が必要です。
@@ -58,6 +59,7 @@ private const val AUTH_TOKEN = "YOUR_AUTH_TOKEN"
 省電力設定 / Battery Optimization: 端末の「電池 / アプリ起動」設定から本アプリの自動管理を OFF にし、バックグラウンド実行を許可してください。
 
 送信 JSON ペイロード例 / Webhook JSON Payload Example
+JSON
 {
   "source": "android_ble",
   "token": "YOUR_AUTH_TOKEN",
@@ -69,3 +71,6 @@ private const val AUTH_TOKEN = "YOUR_AUTH_TOKEN"
     "timeOfSample": 1732752000000
   }
 }
+ライセンス / License
+MIT License
+

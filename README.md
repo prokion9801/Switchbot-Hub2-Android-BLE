@@ -34,6 +34,7 @@ app/src/main/
 └── java/com/example/switchbotbletest/
     ├── MainActivity.kt      # 権限リクエスト・サービス起動/停止 UI / Permission handling & Service control UI
     └── BleScanService.kt    # BLE 常駐スキャン・パケット解析・GAS 送信 / Background BLE scan, parsing & GAS POST
+```
 
 セットアップ方法 / Setup
 Android Studio でプロジェクトを作成 / Create Project:
@@ -48,10 +49,13 @@ BleScanService.kt 内の以下の定数を、ご自身の環境に合わせて�
 
 Update the following constants in BleScanService.kt to match your environment:
 
+```text
 Kotlin
 private const val TARGET_MAC = "XX:XX:XX:XX:XX:XX"
-private const val GAS_WEBHOOK_URL = "[https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec](https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec)"
+private const val GAS_WEBHOOK_URL = "[https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec]"
 private const val AUTH_TOKEN = "YOUR_AUTH_TOKEN"
+```
+
 実機での運用設定（Android 9 等の場合）/ Device Settings (Android 9+):
 
 位置情報サービス / Location Services: Android 9 では BLE スキャンに端末の位置情報サービス ON と位置情報権限の許可が必要です。
@@ -59,6 +63,8 @@ private const val AUTH_TOKEN = "YOUR_AUTH_TOKEN"
 省電力設定 / Battery Optimization: 端末の「電池 / アプリ起動」設定から本アプリの自動管理を OFF にし、バックグラウンド実行を許可してください。
 
 送信 JSON ペイロード例 / Webhook JSON Payload Example
+
+```text
 JSON
 {
   "source": "android_ble",
@@ -71,6 +77,7 @@ JSON
     "timeOfSample": 1732752000000
   }
 }
+```
+
 ライセンス / License
 MIT License
-
